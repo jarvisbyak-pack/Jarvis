@@ -149,6 +149,7 @@ function drawOrbital(time = 0) {
 }
 function startOrbital() { resizeCanvas(); drawOrbital(); }
 window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
 if (!reducedMotion) requestAnimationFrame(drawOrbital); else startOrbital();
 
 function openDrawer(id) {
