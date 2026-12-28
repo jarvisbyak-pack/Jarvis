@@ -40,7 +40,7 @@ The public repository does not contain the live Python orchestrator, Node gatewa
 
 ### Heavens visual reference
 
-Repository: `jarvisbyak-pack/Heavens`. It contains the existing full-screen WebGL/canvas celestial experience in its `index.html`. Reuse the orbital/celestial visual language as the JARVIS core; do not transplant its unrelated navigation/content or make it the intelligence backend.
+Repository: `jarvisbyak-pack/Heavens`. It contains the existing full-screen WebGL/canvas celestial experience in its `index.html`. The JARVIS shell embeds that existing page from the sibling GitHub Pages path and injects same-origin CSS to suppress the Heavens interface overlays while retaining its WebGL canvas. A lightweight local 3D particle-orbit renderer remains as a fallback when developing outside GitHub Pages. Do not transplant Heavens navigation/content or treat it as the intelligence backend.
 
 ## 3. Capability-to-service ownership map
 
