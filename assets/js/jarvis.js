@@ -94,6 +94,7 @@ function resizeCanvas() {
   canvas.height = Math.max(1, Math.floor(rect.height * dpr));
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
+let useFallbackOrbital = true;
 const stars = Array.from({ length: 150 }, () => ({
   x: Math.random(), y: Math.random(), r: Math.random() * 1.2 + .2,
   a: Math.random() * .55 + .15, phase: Math.random() * Math.PI * 2
@@ -174,7 +175,7 @@ function drawOrbital(time = 0) {
     ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2);
     ctx.fillStyle = i % 2 ? "rgba(198,167,107,.9)" : "rgba(138,201,161,.9)"; ctx.fill();
   }
-  if (!reducedMotion) requestAnimationFrame(drawOrbital);
+  if (!reducedMotion && useFallbackOrbital) requestAnimationFrame(drawOrbital);
 }
 function startOrbital() { resizeCanvas(); drawOrbital(); }
 window.addEventListener("resize", resizeCanvas);
@@ -199,6 +200,8 @@ function mountHeavensVisual() {
       `;
       doc.head.append(style);
       heavensFrame.classList.add("ready");
+      useFallbackOrbital = false;
+      ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
       canvas.classList.add("fallback-hidden");
       logEvent("Existing Heavens WebGL visual core loaded");
     } catch (error) {
