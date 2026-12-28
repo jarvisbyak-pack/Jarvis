@@ -1,8 +1,78 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Veini — modern clothing for your everyday."><title>Veini — Modern Clothing</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body>
-<header class="site-header"><a class="brand" href="#">veini<span>.</span></a><nav><a href="#new">New In</a><a href="#shop">Shop</a><a href="#story">Our Story</a></nav><button class="bag" id="bag">Bag <span id="count">0</span></button></header>
-<main><section class="hero"><div class="hero-copy"><p class="eyebrow">VEINI / AUTUMN 2026</p><h1>Wear your<br><em>own story.</em></h1><p class="hero-text">Thoughtful essentials, expressive layers and timeless silhouettes made for the way you move.</p><a class="button dark" href="#shop">Explore collection</a></div><div class="hero-image"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1400&q=85" alt="Model wearing contemporary clothing"><span>01 / NEW SEASON</span></div></section>
-<section class="intro" id="new"><p class="eyebrow">CURATED FOR YOU</p><h2>Pieces that stay<br>with you.</h2><p>From relaxed tailoring to everyday staples, Veini keeps the wardrobe refined, versatile and personal.</p></section>
-<section class="shop" id="shop"><div class="section-head"><div><p class="eyebrow">THE COLLECTION</p><h2>New arrivals</h2></div><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="women">Women</button><button class="filter" data-filter="men">Men</button><button class="filter" data-filter="accessories">Accessories</button></div></div><div class="product-grid" id="grid"></div></section>
-<section class="story" id="story"><div><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=85" alt="Curated clothing collection"></div><div class="story-copy"><p class="eyebrow">THE VEINI PHILOSOPHY</p><h2>Less noise.<br><em>More you.</em></h2><p>Veini is built around clothing that earns its place in your wardrobe. Clean lines, considered materials and pieces designed to work together season after season.</p><a href="#shop">Discover Veini →</a></div></section>
-<section class="newsletter"><p class="eyebrow">STAY IN THE LOOP</p><h2>New pieces, quietly delivered.</h2><form id="form"><input type="email" placeholder="Your email address" required><button class="button dark">Join Veini</button></form><small id="message"></small></section></main>
-<footer><div class="brand">veini<span>.</span></div><p>Modern clothing for your everyday.</p><p>© 2026 Veini.</p></footer><div class="toast" id="toast"></div><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030605">
+  <meta name="description" content="JARVIS — the intelligence interface for Pack AI.">
+  <title>JARVIS · Pack AI</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23030605' stroke='%23c7a76a' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%2384c8a0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/css/jarvis.css">
+  <script src="./assets/js/config.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grain"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="./" aria-label="JARVIS home"><span class="wordmark-mark"><i></i><i></i><i></i></span><span class="wordmark-copy"><strong>JARVIS</strong><small>PACK AI INTELLIGENCE</small></span></a>
+      <div class="topbar-center"><span class="connection-led" id="connectionLed"></span><span id="connectionLabel">LOCAL SIMULATION</span><span class="topbar-divider"></span><span id="clock">--:--:--</span></div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="activityToggle" aria-label="Toggle activity panel" title="Activity"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></button>
+        <button class="icon-button" id="settingsToggle" aria-label="Open settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.6v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.5-1H6.3v-2.6h.2A1.7 1.7 0 0 0 8 10a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.6v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+        <button class="profile-chip" id="profileButton" aria-label="Profile"><span>A</span><b>AMAL</b></button>
+      </div>
+    </header>
+    <main class="main-grid">
+      <aside class="left-rail">
+        <div class="rail-label">WORKSPACE</div>
+        <button class="rail-item active" data-panel="overview" aria-label="Overview" title="Overview"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m10 7h-3M12 22v-3M2 12h3"/></svg><span>Overview</span></button>
+        <button class="rail-item" data-panel="conversations" aria-label="Conversations" title="Conversations"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.8 8.8 0 0 1-4-.9L3 20l1.5-4A7.3 7.3 0 0 1 4 12c0-4.4 3.6-8 8-8s8 3.1 8 7.5Z"/></svg><span>Conversations</span></button>
+        <button class="rail-item" data-panel="systems" aria-label="Systems" title="Systems"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg><span>Systems</span></button>
+        <button class="rail-item" data-panel="agents" aria-label="Agents and models" title="Agents & models"><svg viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12.1V21"/></svg><span>Agents & models</span></button>
+        <div class="rail-spacer"></div><div class="rail-foot"><span class="rail-foot-dot"></span><span>PACK AI</span></div>
+      </aside>
+      <section class="center-stage" id="centerStage">
+        <div class="stage-heading"><div><div class="eyebrow">YOUR INTELLIGENCE, ONE INTERFACE</div><h1>Good evening, <em>Amal.</em></h1><p class="stage-subtitle">I’m here. What would you like to work on?</p></div><div class="session-tag"><span class="tiny-orbit"></span><span>JARVIS CORE <b>01</b></span></div></div>
+        <div class="core-wrap" id="coreWrap" data-state="idle">
+          <div class="core-caption caption-top"><span>NEURAL FIELD</span><i></i><span>01 / 04</span></div>
+          <canvas id="orbitalCanvas" aria-label="Animated JARVIS orbital intelligence visualization"></canvas>
+          <div class="core-overlay"><div class="core-ring-label">PACK AI <span>·</span> JARVIS</div><div class="core-state" id="coreState">STANDING BY</div><div class="core-hint" id="coreHint">Awaiting your instruction</div></div>
+          <div class="core-caption caption-bottom"><span class="core-coord">09° 58′ N &nbsp; 76° 16′ E</span><span class="core-line"></span><span id="coreMode">SIMULATION MODE</span></div>
+        </div>
+        <div class="quick-actions">
+          <button class="quick-action" data-prompt="Give me a Pack AI ecosystem status summary."><span class="qa-icon">⌁</span><span><b>System overview</b><small>Review ecosystem status</small></span><span class="qa-arrow">↗</span></button>
+          <button class="quick-action" data-prompt="Show my active agents and their current tasks."><span class="qa-icon">◈</span><span><b>Agent activity</b><small>Inspect work in progress</small></span><span class="qa-arrow">↗</span></button>
+          <button class="quick-action" data-prompt="Help me plan the next Pack AI development task."><span class="qa-icon">✳</span><span><b>Plan a task</b><small>Think through the next step</small></span><span class="qa-arrow">↗</span></button>
+        </div>
+        <section class="conversation-area" id="conversationArea" aria-live="polite"><div class="conversation-head"><span>SESSION</span><span id="sessionStatus">LOCAL PREVIEW · NO LIVE CONNECTION</span></div><div class="messages" id="messages"><div class="message assistant-message"><div class="message-avatar">J</div><div class="message-body"><span class="message-author">JARVIS <small>SIMULATED</small></span><p>JARVIS interface initialized. The visual core and local interactions are ready. Live Pack AI services have not been connected in this build.</p></div></div></div></section>
+        <form class="composer" id="composer"><button type="button" class="composer-tool" id="voiceButton" aria-label="Start voice input" title="Voice input"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg></button><label class="composer-input"><span class="sr-only">Message JARVIS</span><textarea id="messageInput" rows="1" placeholder="Talk to JARVIS…" autocomplete="off"></textarea></label><button type="button" class="composer-tool" id="speakToggle" aria-label="Toggle spoken response" title="Spoken response"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg></button><button class="send-button" id="sendButton" type="submit" aria-label="Send message" disabled><svg viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button></form>
+        <div class="composer-foot"><span><kbd>↵</kbd> to send <span class="foot-sep">·</span> <kbd>⇧ ↵</kbd> new line</span><span id="voiceStatus">VOICE READY · PAGE ACTIVE ONLY</span></div>
+      </section>
+      <aside class="right-panel" id="rightPanel">
+        <div class="panel-topline"><span>ECOSYSTEM MONITOR</span><button class="panel-more" id="refreshButton" title="Refresh status">↻</button></div>
+        <div class="monitor-summary"><div class="monitor-summary-top"><span>OVERALL STATUS</span><span class="demo-pill">DEMO DATA</span></div><div class="monitor-status"><span class="status-indicator amber"></span><strong>Not connected</strong></div><p>Live telemetry will appear when Pack AI services are reachable.</p></div>
+        <div class="panel-section"><div class="section-label"><span>REGISTERED DEVICES</span><span class="count">04</span></div><div class="device-list" id="deviceList">
+          <div class="device-row"><span class="device-icon tablet">▣</span><span class="device-info"><b>Xiaomi Pad 6</b><small>Primary Pack AI host</small></span><span class="device-state demo-state">DEMO</span></div>
+          <div class="device-row"><span class="device-icon pi">⌘</span><span class="device-info"><b>Raspberry Pi 5</b><small>Infrastructure bridge</small></span><span class="device-state demo-state">DEMO</span></div>
+          <div class="device-row"><span class="device-icon phone">▯</span><span class="device-info"><b>Redmi K20 Pro</b><small>JARVIS terminal</small></span><span class="device-state demo-state">DEMO</span></div>
+          <div class="device-row"><span class="device-icon tv">▤</span><span class="device-info"><b>AK Pack · Realme TV</b><small>Display endpoint</small></span><span class="device-state demo-state">DEMO</span></div>
+        </div></div>
+        <div class="panel-section"><div class="section-label"><span>RUNTIME CAPABILITIES</span><span class="count">04</span></div><div class="capability-list"><div class="capability-row"><span>Orchestrator</span><b class="cap-state">UNVERIFIED</b></div><div class="capability-row"><span>MCP registry</span><b class="cap-state">UNVERIFIED</b></div><div class="capability-row"><span>Realtime events</span><b class="cap-state">UNVERIFIED</b></div><div class="capability-row"><span>Memory service</span><b class="cap-state">UNVERIFIED</b></div></div></div>
+        <div class="panel-section activity-preview"><div class="section-label"><span>RECENT ACTIVITY</span><button class="text-button" id="viewActivity">VIEW ALL</button></div><div id="activityFeed" class="activity-feed"><div class="activity-empty">No live events received.</div></div></div>
+        <div class="panel-footer"><span class="footer-orbit">◎</span><span>ONE INTELLIGENCE. ONE ECOSYSTEM.</span></div>
+      </aside>
+    </main>
+  </div>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <section class="drawer" id="settingsDrawer" aria-label="JARVIS settings" aria-hidden="true"><div class="drawer-head"><div><span class="eyebrow">CONFIGURATION</span><h2>Connection settings</h2></div><button class="close-button" data-close-drawer aria-label="Close settings">×</button></div>
+    <div class="drawer-notice"><span class="status-indicator amber"></span><div><b>Integration is not configured</b><p>This build is safely isolated in simulation mode. No requests are being sent to Pack AI.</p></div></div>
+    <label class="setting-field">Gateway origin <input id="gatewayOrigin" type="url" placeholder="Set after live gateway verification"></label>
+    <label class="setting-field">Realtime WebSocket origin <input id="realtimeOrigin" type="url" placeholder="Set after live event contract verification"></label>
+    <label class="setting-field">Voice language<select id="voiceLanguage"><option value="en-IN">English (India)</option><option value="ml-IN">Malayalam</option><option value="en-US">English (US)</option></select></label>
+    <div class="setting-note">Gateway paths, authentication and event schemas are intentionally not guessed. A verified runtime configuration will be added after the Pad 6 services can be inspected.</div><button class="drawer-primary" id="saveLocalSettings">Save local preferences</button><p class="drawer-footnote">Local preferences only. No API keys or privileged tokens are stored in this dashboard.</p>
+  </section>
+  <section class="drawer activity-drawer" id="activityDrawer" aria-label="Activity log" aria-hidden="true"><div class="drawer-head"><div><span class="eyebrow">OBSERVABILITY</span><h2>Execution activity</h2></div><button class="close-button" data-close-drawer aria-label="Close activity">×</button></div><div class="activity-drawer-content" id="activityDetails"><div class="activity-empty">No live orchestrator events are connected.</div></div><div class="drawer-footnote">Execution traces will be read from Pack AI's authorised gateway event stream. This interface does not invoke MCP tools directly.</div></section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./assets/js/jarvis.js"></script>
+</body></html>
