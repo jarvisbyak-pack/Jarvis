@@ -134,3 +134,31 @@ The target repository is `jarvisbyak-pack/Jarvis`. Work is staged on `jarvis-das
 ---
 
 **Bottom line:** the frontend can be built now, but production integration is deliberately adapter-based until the live Pack AI gateway and service contracts can be inspected. This avoids hard-coding guessed endpoints or creating a second orchestration engine.
+
+
+## 10. Frontend logical operation identifiers
+
+The browser adapter exposes the following logical operation identifiers. These are **not endpoint paths**. Each one must be mapped to a verified method/path/payload contract in the non-secret runtime configuration only after the live gateway has been inspected.
+
+| Domain | Adapter operations |
+|---|---|
+| Health and capability discovery | `health`, `capabilities` |
+| Conversations | `listConversations`, `createConversation`, `getConversation`, `searchConversations` |
+| Messages | `sendMessage`, `retryMessage`, `stopGeneration` |
+| Memory and context | `getMemory`, `updateMemory` |
+| Models | `listModels`, `selectModel` |
+| Agents | `listAgents`, `getAgent` |
+| Tools and MCP inventory | `listTools`, `listMcpServers` |
+| Governed tool execution | `requestToolExecution` |
+| Permissions | `getPermissions`, `requestApproval`, `resolveApproval` |
+| Telemetry and history | `telemetry`, `devices`, `activity` |
+
+Pack Control has a separate configuration namespace and adapter:
+- `devices`
+- `deviceStatus`
+- `requestDeviceAction`
+- `approvalStatus`
+
+The two adapters must not share privileged credentials or bypass each other's authorisation checks. JARVIS may request a governed action and display its approval/result, but Pack Control remains the execution authority for device operations.
+
+Realtime messages are initially surfaced as raw envelopes. Do not bind event names to UI state transitions until the live WebSocket/event schema, versioning and ordering semantics are verified.
