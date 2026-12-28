@@ -1,0 +1,56 @@
+name: Validate JARVIS dashboard
+
+on:
+  push:
+    branches: ["jarvis-dashboard-build"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  static-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --input-type=module --check < assets/js/packai-client.js
+          node --input-type=module --check < assets/js/jarvis.js
+      - name: Check HTML asset references and duplicate IDs
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.duplicates = []
+                  self.assets = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  value = attrs.get("id")
+                  if value:
+                      if value in self.ids:
+                          self.duplicates.append(value)
+                      self.ids.add(value)
+                  for key in ("src", "href"):
+                      path = attrs.get(key, "")
+                      if path.startswith("./") and not path.startswith("./#"):
+                          self.assets.append(path[2:].split("#")[0].split("?")[0])
+
+          parser = Check()
+          parser.feed(Path("index.html").read_text())
+          missing = [p for p in parser.assets if p and not Path(p).exists()]
+          assert not parser.duplicates, f"Duplicate IDs: {parser.duplicates}"
+          assert not missing, f"Missing local assets: {missing}"
+          print(f"HTML checks passed: {len(parser.ids)} unique IDs, {len(parser.assets)} local asset references.")
+          PY
