@@ -14,3 +14,10 @@
 @media(max-width:820px){.topbar{height:64px;padding:0 18px}.main-grid{min-height:calc(100vh - 64px);grid-template-columns:64px minmax(0,1fr)}.right-panel{display:none}.center-stage{padding:26px 24px 18px}.core-wrap{height:clamp(280px,42vh,420px)}}
 @media(max-width:560px){.topbar{grid-template-columns:1fr auto;height:60px;padding:0 13px}.topbar-center{display:none}.topbar-actions{gap:4px}.icon-button{width:33px;height:33px}.profile-chip{padding-right:7px}.profile-chip b{display:none}.main-grid{display:block;min-height:calc(100dvh - 60px)}.left-rail{display:none}.center-stage{min-height:calc(100dvh - 60px);padding:23px 15px 14px}.stage-heading{align-items:flex-start}.stage-heading h1{font-size:27px}.stage-subtitle{font-size:10px}.session-tag{font-size:7px}.core-wrap{height:clamp(270px,39vh,360px);min-height:250px;margin:6px auto 0}.core-caption{font-size:6px}.quick-actions{grid-template-columns:1fr;gap:6px;margin-bottom:12px}.quick-action{padding:9px 11px}.quick-action small{font-size:8px}.qa-icon{width:25px;height:25px}.conversation-area{min-height:65px;max-height:150px}.composer{margin-top:10px;padding:6px;gap:4px}.composer-tool{width:31px;height:31px}.composer textarea{font-size:11px}.composer-foot{font-size:6px}.composer-foot span:last-child{max-width:48%;text-align:right;line-height:1.5}.toast{bottom:16px;width:max-content;max-width:90vw}.drawer{padding:22px}.caption-bottom{bottom:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Existing Heavens WebGL scene is embedded as the production visual core.
+   The local canvas remains a fallback for localhost/offline preview. */
+.heavens-frame{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;background:#02040a;z-index:0;transition:opacity 1.2s ease}
+.heavens-frame.ready{opacity:1}
+#orbitalCanvas.fallback-hidden{opacity:0}
+#orbitalCanvas{transition:opacity 1.2s ease}
