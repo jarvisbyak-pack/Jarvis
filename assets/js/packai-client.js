@@ -17,7 +17,8 @@ export class PackAIClient extends EventTarget {
   }
 
   get isConfigured() {
-    return Boolean(this.config.gatewayOrigin) && Object.keys(this.config.operations || {}).length > 0;
+    const spec = this.config.operations?.sendMessage;
+    return Boolean(this.config.gatewayOrigin) && Boolean(spec?.path) && Boolean(spec?.method);
   }
 
   capability(name) {
@@ -27,7 +28,7 @@ export class PackAIClient extends EventTarget {
 
   async call(operation, payload = {}, options = {}) {
     const spec = this.config.operations?.[operation];
-    if (!this.isConfigured || !spec?.path || !spec?.method) {
+    if (!this.config.gatewayOrigin || !spec?.path || !spec?.method) {
       throw new Error(`Capability "${operation}" is not configured against a verified Pack AI contract.`);
     }
     const origin = String(this.config.gatewayOrigin).replace(/\/$/, "");
