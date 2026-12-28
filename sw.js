@@ -1,5 +1,5 @@
 const CACHE = "jarvis-dashboard-v1";
-const CORE = ["./", "./index.html", "./assets/css/jarvis.css", "./assets/js/config.js", "./assets/js/packai-client.js", "./assets/js/jarvis.js", "./manifest.webmanifest"];
+const CORE = ["./", "./index.html", "./assets/css/jarvis.css", "./assets/js/config.js", "./assets/js/packai-client.js", "./assets/js/jarvis.js", "./manifest.webmanifest", "./assets/img/jarvis-icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
   self.skipWaiting();
