@@ -8,5 +8,7 @@
   "background_color": "#030605",
   "theme_color": "#030605",
   "orientation": "any",
-  "icons": []
+  "icons": [
+    { "src": "./assets/img/jarvis-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
 }
