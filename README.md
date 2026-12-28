@@ -4,7 +4,7 @@ A static, responsive JARVIS presentation layer for the Pack AI ecosystem. This b
 
 ## Current build status
 
-- Premium black / gold / emerald interface with a canvas-based orbital intelligence core.
+- Premium black / gold / emerald interface. On the GitHub Pages deployment it reuses the existing Heavens WebGL scene with the Heavens UI suppressed; local development uses a self-contained 3D particle-orbit fallback.
 - Responsive desktop, tablet and mobile layouts.
 - Local chat interaction and browser-native voice input/output for interface testing.
 - Device, capability and activity panels clearly marked as demo/unverified.
