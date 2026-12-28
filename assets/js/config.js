@@ -1,10 +1,12 @@
-/* Public, non-secret runtime configuration. Live routes stay empty until verified. */
+/* Public, non-secret runtime configuration. Leave live routes empty until verified. */
 window.JARVIS_CONFIG = Object.freeze({
   mode: "simulation",
   gatewayOrigin: "",
   realtimeOrigin: "",
+  packControlOrigin: "",
   authMode: "session-cookie",
   operations: Object.freeze({}),
+  packControlOperations: Object.freeze({}),
   features: Object.freeze({
     conversations: false,
     memory: false,
