@@ -4,6 +4,7 @@ const $ = id => document.getElementById(id);
 const client = new PackAIClient();
 const state = { mode: "simulation", core: "idle", speaking: false, recognition: null, abort: null, events: [], language: "en-IN" };
 const canvas = $("orbitalCanvas");
+const heavensFrame = $("heavensFrame");
 const ctx = canvas.getContext("2d", { alpha: true });
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -179,6 +180,34 @@ function startOrbital() { resizeCanvas(); drawOrbital(); }
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 if (!reducedMotion) requestAnimationFrame(drawOrbital); else startOrbital();
+
+function mountHeavensVisual() {
+  // The Pages sites share the same origin. On GitHub Pages, reuse only the
+  // existing Heavens WebGL scene and suppress its unrelated UI. Local builds
+  // retain the self-contained orbital renderer above as a fallback.
+  if (location.hostname !== "jarvisbyak-pack.github.io" ||
+      !location.pathname.toLowerCase().startsWith("/jarvis")) return;
+  heavensFrame.addEventListener("load", () => {
+    try {
+      const doc = heavensFrame.contentDocument;
+      if (!doc || !doc.querySelector("#gl")) throw new Error("Heavens WebGL canvas not found");
+      const style = doc.createElement("style");
+      style.textContent = `
+        html,body{height:100%!important;overflow:hidden!important;background:#02040a!important}
+        .ui,.colophon,.lead,.nav,#cat,.tools,.act,.hint,.cap,.glyph,#lang,.marks,.card,.nogl-msg{display:none!important}
+        #gl{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important;cursor:default!important}
+      `;
+      doc.head.append(style);
+      heavensFrame.classList.add("ready");
+      canvas.classList.add("fallback-hidden");
+      logEvent("Existing Heavens WebGL visual core loaded");
+    } catch (error) {
+      logEvent("Heavens visual unavailable; local orbital fallback active");
+    }
+  }, { once: true });
+  heavensFrame.src = new URL("../Heavens/", location.href).href;
+}
+mountHeavensVisual();
 
 function openDrawer(id) {
   $("drawerBackdrop").classList.add("open");
