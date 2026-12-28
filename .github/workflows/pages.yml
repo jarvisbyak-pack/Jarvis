@@ -1,4 +1,4 @@
-name: Deploy Veini to GitHub Pages
+name: Deploy JARVIS Dashboard to GitHub Pages
 
 on:
   push:
@@ -31,4 +31,4 @@ jobs:
           path: .
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
