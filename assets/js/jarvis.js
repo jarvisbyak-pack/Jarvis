@@ -97,6 +97,12 @@ const stars = Array.from({ length: 150 }, () => ({
   x: Math.random(), y: Math.random(), r: Math.random() * 1.2 + .2,
   a: Math.random() * .55 + .15, phase: Math.random() * Math.PI * 2
 }));
+const spherePoints = Array.from({ length: 260 }, (_, i) => {
+  const y = 1 - (i / 259) * 2;
+  const radius = Math.sqrt(1 - y * y);
+  const angle = Math.PI * (3 - Math.sqrt(5)) * i;
+  return { x: Math.cos(angle) * radius, y, z: Math.sin(angle) * radius };
+});
 function drawOrbital(time = 0) {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (!w || !h) return;
@@ -126,6 +132,28 @@ function drawOrbital(time = 0) {
     ctx.strokeStyle = ring.color; ctx.lineWidth = ring.width; ctx.stroke();
     ctx.restore();
   });
+
+  // Rotating point-cloud sphere: a lightweight 3D projection inspired by
+  // the Heavens celestial scene, without embedding its unrelated UI.
+  const rotation = t * 1.15;
+  const tilt = -.28;
+  const sphereRadius = scale * .115;
+  for (const point of spherePoints) {
+    const rx = point.x * Math.cos(rotation) - point.z * Math.sin(rotation);
+    const rz = point.x * Math.sin(rotation) + point.z * Math.cos(rotation);
+    const ry = point.y * Math.cos(tilt) - rz * Math.sin(tilt);
+    const depth = point.y * Math.sin(tilt) + rz * Math.cos(tilt);
+    const perspective = 1 / (1.65 - depth * .34);
+    const px = cx + rx * sphereRadius * perspective;
+    const py = cy + ry * sphereRadius * perspective;
+    const alpha = Math.max(.08, Math.min(.9, (depth + 1.15) / 2.25));
+    ctx.beginPath();
+    ctx.arc(px, py, .55 + alpha * 1.05, 0, Math.PI * 2);
+    ctx.fillStyle = depth > 0
+      ? `rgba(183,220,185,${alpha * .72})`
+      : `rgba(172,157,119,${alpha * .26})`;
+    ctx.fill();
+  }
 
   const pulse = reducedMotion ? 1 : .5 + .5 * Math.sin(t * 5);
   const radius = scale * (.082 + pulse * .006);
